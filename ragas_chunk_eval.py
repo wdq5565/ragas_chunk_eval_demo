@@ -354,12 +354,12 @@ def write_excel_report(
     with pd.ExcelWriter(path, engine="openpyxl") as writer:
         sheet_input_case = "case"
         sheet_overall = "总体汇总"
-        sheet_case = "逐条样本明细"
+        sheet_case = "评测结果"
         sheet_interpretation = "结果解读"
 
-        overall_df.to_excel(writer, index=False, sheet_name=sheet_overall, startrow=1)
         case_df.to_excel(writer, index=False, sheet_name=sheet_input_case)
         per_case_df.to_excel(writer, index=False, sheet_name=sheet_case)
+        overall_df.to_excel(writer, index=False, sheet_name=sheet_overall, startrow=1)
         interpretation_df.to_excel(writer, index=False, sheet_name=sheet_interpretation)
 
         overall_ws = writer.book[sheet_overall]
